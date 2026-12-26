@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light Reading mode (UI chrome & textbook reader) */
+  --bg-base: #f4f6f9;
+  --bg-panel: #ffffff;
+  --bg-elevated: #eef2f6;
+  --bg-hover: #e4eaf2;
+  --border-subtle: #d8e0ea;
+  --border-strong: #b9c5d4;
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --text-muted: #6b7280;
+  --accent: #0ea5e9;
+  --accent-hover: #0284c7;
+  --accent-soft: rgba(14, 165, 233, 0.12);
+
+  /* Canvas & Oscilloscope stay high-contrast dark in BOTH themes */
+  --canvas-bg: #080d14;
+  --canvas-grid: #131c2b;
+  --canvas-grid-major: #1d2a40;
+  --osc-bg: #060a10;
+  --osc-grid: #142030;
+  --osc-axis: #2c4360;
+
+  color-scheme: light;
+}
+
+.dark {
+  /* Dark Studio mode (default) */
+  --bg-base: #0b0f17;
+  --bg-panel: #111827;
+  --bg-elevated: #172033;
+  --bg-hover: #1f2b42;
+  --border-subtle: #1f2c42;
+  --border-strong: #2f4263;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #8496ae;
+  --accent: #22d3ee;
+  --accent-hover: #06b6d4;
+  --accent-soft: rgba(34, 211, 238, 0.14);
+
+  --canvas-bg: #070b11;
+  --canvas-grid: #111926;
+  --canvas-grid-major: #1a273c;
+  --osc-bg: #05080d;
+  --osc-grid: #111e2e;
+  --osc-axis: #263b57;
+
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+  }
+
+  * {
+    border-color: var(--border-subtle);
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Ensure KaTeX formulas inherit theme text colors cleanly */
+.katex {
+  font-size: 1.04em;
+  color: inherit;
+}
+
+.katex-display {
+  margin: 0.75rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
